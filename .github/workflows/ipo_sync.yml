@@ -5,17 +5,22 @@ on:
     - cron: '0 3,15 * * *' # 3:00 AM and 3:00 PM UTC (8:30 AM / 8:30 PM IST)
   workflow_dispatch: # Allow manual trigger
 
+permissions:
+  contents: read
+
 jobs:
   sync_ipos:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
+          python-version: '3.12'
 
       - name: Run IPO Script
         env:
